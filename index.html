@@ -340,7 +340,8 @@ const J=async(u)=>{const r=await fetch(u);if(!r.ok)throw Error(u);return r.json(
  for(const x of LQ)if(x.id.split('-')[0]!=ONDE[x.id][0][0])ONDE[x.id].sort((a,b)=>(b[0]==x.id.split('-')[0])-(a[0]==x.id.split('-')[0]));
  if(ses){const at=ses.ids[ses.i];ses.ids=ses.ids.filter(i=>Q[i]);ses.i=Math.max(0,ses.ids.indexOf(at))}
  if(ses&&ses.ids.length){volt={tela:ses.tipo=='lista'?'lista':'q',item:ses.ref,aba:ses.tipo=='lista'?'l':'q'};item=ses.ref||'';tela='ses'}else ses=null;
-const pc2=new URLSearchParams(location.search).get('c');if(pc2){const c={ca13:'ca02',ca29:'ca28',su13:'s01'}[pc2]||pc2;history.replaceState(null,'',location.pathname);if(TN[c]){ses=null;filtro='';te=c;ar=TA[c];tela='tema'}else setTimeout(()=>avisa('Não encontrei este conteúdo no banco.'),300)}
+if(new URLSearchParams(location.search).get('v')=='aprender'){history.replaceState(null,'',location.pathname);ses=null;tela='k'}
+ const pc2=new URLSearchParams(location.search).get('c');if(pc2){const c={ca13:'ca02',ca29:'ca28',su13:'s01'}[pc2]||pc2;history.replaceState(null,'',location.pathname);if(TN[c]){ses=null;filtro='';te=c;ar=TA[c];tela='tema'}else setTimeout(()=>avisa('Não encontrei este conteúdo no banco.'),300)}
  pinta(1);liga()})();
 function liga(){
  dl={save:async({filename,data})=>{const u=URL.createObjectURL(data),a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)}};
